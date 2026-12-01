@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTelemetryStore } from './store/useTelemetryStore';
 import TelemetryChart from './components/TelemetryChart';
 import MaintenanceFeed from './components/center/MaintenanceFeed';

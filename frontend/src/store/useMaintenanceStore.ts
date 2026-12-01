@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { apiUrl } from '../lib/api';
 
 export interface Incident {
   id: string;
@@ -27,9 +28,10 @@ export const useMaintenanceStore = create<MaintenanceState>((set) => ({
 
   fetchIncidents: async () => {
     try {
-      const res = await fetch('http://localhost:8000/api/incidents');
+      const res = await fetch(apiUrl('/api/incidents'));
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
-      set({ incidents: data });
+      set({ incidents: Array.isArray(data) ? data : [] });
     } catch (err) {
       console.error('Gagal fetch incidents:', err);
     }

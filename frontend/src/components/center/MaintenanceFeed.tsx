@@ -1,6 +1,7 @@
 // @ts-nocheck
 import React, { useEffect, useState } from 'react';
 import { Filter, ArrowUpDown, ShieldAlert, Wrench } from 'lucide-react';
+import { apiUrl } from '../../lib/api';
 
 interface IncidentReport {
   id: string;
@@ -20,10 +21,13 @@ export default function MaintenanceFeed() {
   const [sortBy, setSortBy] = useState<'newest' | 'oldest' | 'confidence'>('newest');
 
   useEffect(() => {
-    fetch('http://localhost:8000/api/incidents')
-      .then((res) => res.json())
+    fetch(apiUrl('/api/incidents'))
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
       .then((data) => {
-        setIncidents(data);
+        setIncidents(Array.isArray(data) ? data : []);
         setLoading(false);
       })
       .catch((err) => {
