@@ -1,5 +1,5 @@
 import React from 'react';
-import { MaintenanceFeed } from './MaintenanceFeed';
+import MaintenanceFeed from './MaintenanceFeed';
 
 export const Center: React.FC = () => {
   return (
